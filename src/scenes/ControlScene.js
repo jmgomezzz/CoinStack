@@ -200,6 +200,6 @@ export class ControlsScene extends Phaser.Scene {
                     this.cambiandoTecla = false;
                 });
             });
-    } //hola
+    }
 }
 
