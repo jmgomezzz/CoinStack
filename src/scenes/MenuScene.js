@@ -130,6 +130,11 @@ preload() {
             );
         }
     });
+
+    //detenemos comprobaciones al salir del menu (para no seguir haciendo peticiones al servidor)
+    this.events.once('shutdown', () => {
+        connectionManager.stop();
+    });
    
     }
 }
