@@ -98,18 +98,18 @@ preload() {
         .on('pointerdown', () => this.scene.start('CreditsScene'));
     
     //texto que muestra el estado de conexion
-    this.estadoConexion = this.add.text(235, 135, 'COMPROBANDO...', {
-        fontSize: '7px',
+    this.estadoConexion = this.add.text(235, 128, 'COMPROBANDO...', {
+        fontSize: '6px',
         fontFamily: 'Pixel',
         color: '#ffffff'
-    }).setOrigin(0.5);
+    }).setOrigin(0.5).setDepth(10);
 
     //texto que muestra los usuarios conectados
-    this.usuariosTexto = this.add.text(235, 145, 'USUARIOS: 0', {
-        fontSize: '7px',
+    this.usuariosTexto = this.add.text(235, 148, 'USUARIOS: 0', {
+        fontSize: '6px',
         fontFamily: 'Pixel',
         color: '#ffffff'
-    }).setOrigin(0.5);
+    }).setOrigin(0.5).setDepth(10);
 
     //actualizamos los indicadores
     this.time.addEvent({
