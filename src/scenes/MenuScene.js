@@ -80,7 +80,6 @@ preload() {
         .on('pointerout', () => ajustesBtn.setStyle({ color: '#ffdb35' }))
         .on('pointerdown', () => this.scene.start('SettingsScene'));
        
-        // Boton CREDITOS
     
     // Boton CREDITOS
     const imagenCreditos = this.add.image(81, 150, 'boton')
@@ -97,5 +96,40 @@ preload() {
         .on('pointerover', () => creditosBtn.setStyle({ color: '#ffffff' }))
         .on('pointerout', () => creditosBtn.setStyle({ color: '#ffdb35' }))
         .on('pointerdown', () => this.scene.start('CreditsScene'));
+    
+    //texto que muestra el estado de conexion
+    this.estadoConexion = this.add.text(235, 135, 'COMPROBANDO...', {
+        fontSize: '7px',
+        fontFamily: 'Pixel',
+        color: '#ffffff'
+    }).setOrigin(0.5);
+
+    //texto que muestra los usuarios conectados
+    this.usuariosTexto = this.add.text(235, 145, 'USUARIOS: 0', {
+        fontSize: '7px',
+        fontFamily: 'Pixel',
+        color: '#ffffff'
+    }).setOrigin(0.5);
+
+    //actualizamos los indicadores
+    this.time.addEvent({
+        delay: 500,
+        loop: true,
+        callback: () => {
+
+            if (connectionManager.live) {
+                this.estadoConexion.setText('CONECTADO');
+                this.estadoConexion.setColor('#00ff00');
+            } else {
+                this.estadoConexion.setText('DESCONECTADO');
+                this.estadoConexion.setColor('#ff0000');
+            }
+
+            this.usuariosTexto.setText(
+                'USUARIOS: ' + connectionManager.connected
+            );
+        }
+    });
+   
     }
 }
