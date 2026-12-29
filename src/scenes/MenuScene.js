@@ -19,7 +19,7 @@ preload() {
         this.input.on('gameobjectdown', () => this.sound.play('clic')); //Sonido al pulsar cualquier botón
         
         //iniciamos comprobaciones de conexion
-        connectionManager.start(); 
+        connectionManager.start();  // si entramos al menu -> comprobamos si hay conexion con el servidor
 
         //fondo del menu
         this.add.image(0, 0, 'fondo')
