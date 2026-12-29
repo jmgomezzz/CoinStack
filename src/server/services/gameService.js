@@ -1,4 +1,4 @@
-export function createGameService() {
+export function createGameService(rankingService) {
     const matches = new Map();
 
     function addMatch(roomId, p1, p2) {
@@ -44,7 +44,9 @@ export function createGameService() {
         match.winner = winner;
         match.status = 'finished';
 
-
+        //Actualizar ranking
+        rankingService.updateScore(match.players[0], score1);
+        rankingService.updateScore(match.players[1], score2);
 
         return true;
     }
