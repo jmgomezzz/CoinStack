@@ -1,23 +1,28 @@
-
 import { ApiManager } from './ApiManager.js';
 
 export class ConnectionManager {
 
     constructor() {
-        //indica si el servidor está disponible
+        //indica si el servidor esta disponible
         this.live = false;
 
         // numero de usuarios conectados
         this.connected = 0;
 
-        //identificador único de esta sesión
+        //identificador único de esta sesion
         this.sessionId = Date.now().toString();
 
         //temporizador para comprobar la conexión
         this.interval = null;
+
+        //indica si alguna vez hemos conseguido conectar
+        this.hasConnectedOnce = false;
+
+        //función que avisa cuando se pierde la conexion
+        this.onConnectionLost = null;
     }
 
-    //comprueba si podemos comunicarnos con el servidor
+    // omprueba si podemos comunicarnos con el servidor
     async checkConnection() {
 
         try {
@@ -26,22 +31,36 @@ export class ConnectionManager {
                 { sessionId: this.sessionId }
             );
 
-            //si recibimos respuesta-> el servidor está disponible
+            //si recibimos respuesta -> el servidor está disponible
             this.live = true;
+
+            //recordamos que ya hemos conseguido conectar
+            this.hasConnectedOnce = true;
 
             //actualizamos el número de usuarios conectados
             this.connected = data.connected;
 
         } catch (error) {
 
-            //si falla la peticion, consideramos que no hay conexión
+            // comprobamos si antes estábamos conectados
+            const estabaConectado = this.live;
+
+            //si falla la petición, consideramos que no hay conexión
             this.live = false;
+
+            //avisamos si hemos perdido una conexión anterior
+            if (estabaConectado && this.hasConnectedOnce) {
+
+                if (this.onConnectionLost) {
+                    this.onConnectionLost();
+                }
+            }
 
             console.error('No se puede conectar con el servidor');
         }
     }
 
-    //comienza las comprobaciones periodicas
+    //comienza las comprobaciones periódicas
     start() {
 
         if (this.interval !== null) {
@@ -50,7 +69,7 @@ export class ConnectionManager {
 
         this.checkConnection();
 
-        //comprueba la conexion cada 3 segundos
+        //comprueba la conexión cada 3 segundos
         this.interval = setInterval(() => {
             this.checkConnection();
         }, 3000);
