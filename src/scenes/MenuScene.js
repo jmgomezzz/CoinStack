@@ -18,6 +18,9 @@ preload() {
         reproducirMusica(this, 'musica_menu');
         this.input.on('gameobjectdown', () => this.sound.play('clic')); //Sonido al pulsar cualquier botón
         
+        //iniciamos comprobaciones de conexion
+        connectionManager.start(); 
+
         //fondo del menu
         this.add.image(0, 0, 'fondo')
             .setOrigin(0, 0)
