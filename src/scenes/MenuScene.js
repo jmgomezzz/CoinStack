@@ -19,8 +19,21 @@ preload() {
         this.input.on('gameobjectdown', () => this.sound.play('clic')); //Sonido al pulsar cualquier botón
         
         //iniciamos comprobaciones de conexion
-        connectionManager.start();  // si entramos al menu -> comprobamos si hay conexion con el servidor
+        connectionManager.start(); //si entramos al menu -> comprobamos si hay conexion con el servidor
 
+        //avisamos cuando se pierde la conexion con el servidor
+        connectionManager.onConnectionLost = () => {
+
+            //comprobamos si estamos dentro de una partida
+            if (this.scene.isActive('GameScene')) {
+
+                //pausamos la partida
+                this.scene.pause('GameScene');
+
+                //mostramos la pantalla de desconexion
+                this.scene.launch('DisconnectionScene');
+            }
+        };
         //fondo del menu
         this.add.image(0, 0, 'fondo')
             .setOrigin(0, 0)
@@ -140,10 +153,6 @@ preload() {
         }
     });
 
-    //detenemos comprobaciones al salir del menu (para no seguir haciendo peticiones al servidor)
-    this.events.once('shutdown', () => {
-        connectionManager.stop();
-    });
    
     }
 }
