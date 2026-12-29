@@ -99,7 +99,7 @@ preload() {
     
    //estado de conexion:
     this.fondoConexion = this.add.rectangle( //fondo oscuro para el texto de conexion
-        265, 18, 105, 28, 0x000000, 0.75
+        265, 18, 105, 28, 0x000000, 0.55
     ).setDepth(100);
 
     //texto que muestra el estado de conexion
