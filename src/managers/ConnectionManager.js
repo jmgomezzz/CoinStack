@@ -66,3 +66,5 @@ export class ConnectionManager {
     }
 }
 
+//creamos una sola instancia para todo el juego
+export const connectionManager = new ConnectionManager();
