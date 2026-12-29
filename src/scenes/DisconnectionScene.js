@@ -9,6 +9,9 @@ export class DisconnectionScene extends Phaser.Scene {
 
     create() {
 
+        //indica si ya hemos empezado el proceso de recuperación
+        this.recoveryStarted = false;
+
         //fondo oscuro
         this.add.rectangle(
             0, 0, 320, 180, 0x000000, 0.85
@@ -51,12 +54,23 @@ export class DisconnectionScene extends Phaser.Scene {
             loop: true,
             callback: () => {
 
-                if (connectionManager.live) {
+                if (connectionManager.live && !this.recoveryStarted) {
+
+                    //evitamos repetir el proceso de recuperacion
+                    this.recoveryStarted = true;
+
                     this.mensaje.setText('¡CONEXIÓN RECUPERADA!');
 
-                    // volvemos al menú cuando se recupera la conexión
+                    //esperamos un momento antes de volver al menu
                     this.time.delayedCall(1000, () => {
+
+                        //detenemos la partida que estaba pausada
+                        this.scene.stop('GameScene');
+
+                        //cerramos la pantalla de desconexion
                         this.scene.stop();
+
+                        //volvemos al menu
                         this.scene.start('MenuScene');
                     });
                 }
@@ -64,4 +78,3 @@ export class DisconnectionScene extends Phaser.Scene {
         });
     }
 }
-
