@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { reproducirMusica } from '../audio.js';
+import { connectionManager } from '../managers/ConnectionManager.js';
 
 export class MenuScene extends Phaser.Scene {
     constructor() {
@@ -17,6 +18,9 @@ preload() {
         reproducirMusica(this, 'musica_menu');
         this.input.on('gameobjectdown', () => this.sound.play('clic')); //Sonido al pulsar cualquier botón
         
+        //iniciamos comprobaciones de conexion
+        connectionManager.start();  // si entramos al menu -> comprobamos si hay conexion con el servidor
+
         //fondo del menu
         this.add.image(0, 0, 'fondo')
             .setOrigin(0, 0)
@@ -76,7 +80,6 @@ preload() {
         .on('pointerout', () => ajustesBtn.setStyle({ color: '#ffdb35' }))
         .on('pointerdown', () => this.scene.start('SettingsScene'));
        
-        // Boton CREDITOS
     
     // Boton CREDITOS
     const imagenCreditos = this.add.image(81, 150, 'boton')
@@ -93,5 +96,45 @@ preload() {
         .on('pointerover', () => creditosBtn.setStyle({ color: '#ffffff' }))
         .on('pointerout', () => creditosBtn.setStyle({ color: '#ffdb35' }))
         .on('pointerdown', () => this.scene.start('CreditsScene'));
+    
+    //texto que muestra el estado de conexion
+    this.estadoConexion = this.add.text(235, 135, 'COMPROBANDO...', {
+        fontSize: '7px',
+        fontFamily: 'Pixel',
+        color: '#ffffff'
+    }).setOrigin(0.5);
+
+    //texto que muestra los usuarios conectados
+    this.usuariosTexto = this.add.text(235, 145, 'USUARIOS: 0', {
+        fontSize: '7px',
+        fontFamily: 'Pixel',
+        color: '#ffffff'
+    }).setOrigin(0.5);
+
+    //actualizamos los indicadores
+    this.time.addEvent({
+        delay: 500,
+        loop: true,
+        callback: () => {
+
+            if (connectionManager.live) {
+                this.estadoConexion.setText('CONECTADO');
+                this.estadoConexion.setColor('#00ff00');
+            } else {
+                this.estadoConexion.setText('DESCONECTADO');
+                this.estadoConexion.setColor('#ff0000');
+            }
+
+            this.usuariosTexto.setText(
+                'USUARIOS: ' + connectionManager.connected
+            );
+        }
+    });
+
+    //detenemos comprobaciones al salir del menu (para no seguir haciendo peticiones al servidor)
+    this.events.once('shutdown', () => {
+        connectionManager.stop();
+    });
+   
     }
 }
