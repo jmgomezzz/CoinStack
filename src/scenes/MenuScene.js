@@ -105,7 +105,7 @@ preload() {
     //texto que muestra el estado de conexion
     this.estadoConexion = this.add.text(
         265, 12, 'DESCONECTADO', {
-            fontSize: '6px',
+            fontSize: '7px',
             fontFamily: 'Pixel',
             color: '#ff0000'
         }
@@ -114,7 +114,7 @@ preload() {
     //texto que muestra los usuarios conectados
     this.usuariosTexto = this.add.text(
         265, 25, 'USUARIOS: 0', {
-            fontSize: '6px',
+            fontSize: '7px',
             fontFamily: 'Pixel',
             color: '#ffffff'
         }
