@@ -10,6 +10,7 @@ import { CreditsScene } from './scenes/CreditsScene.js';
 import {HUDScene} from './scenes/HUDScene.js';
 import { PauseScene } from './scenes/PauseScene.js';
 import { GameOverScene } from './scenes/GameOverScene.js';
+import { DisconnectionScene } from './scenes/DisconnectionScene.js';
 
 
 
@@ -30,7 +31,7 @@ const config = {
             debug: false //lo uso para ver las colisiones
         }
     },
-    scene: [PreloadScene, MenuScene, HelpScene, GameScene, HUDScene, PauseScene, GameOverScene, SettingsScene, ControlsScene, CreditsScene]      // The first scene starts automatically
+    scene: [PreloadScene, MenuScene, HelpScene, GameScene, HUDScene, PauseScene, GameOverScene, SettingsScene, ControlsScene, CreditsScene, DisconnectionScene]   //la primera escena que se ejecuta es PreloadScene, que carga los recursos y luego pasa a MenuScene
 };
 
 document.fonts.load('48px Pixel').then(() => {
