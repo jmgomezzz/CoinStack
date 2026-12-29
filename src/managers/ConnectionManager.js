@@ -45,7 +45,7 @@ export class ConnectionManager {
             this.hasConnectedOnce = true;
 
             //actualizamos el número de usuarios conectados
-            this.connected = data.connected;
+            this.connected = data.connected ?? 0;
 
         } catch (error) {
 
