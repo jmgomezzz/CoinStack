@@ -97,19 +97,28 @@ preload() {
         .on('pointerout', () => creditosBtn.setStyle({ color: '#ffdb35' }))
         .on('pointerdown', () => this.scene.start('CreditsScene'));
     
+   //estado de conexion:
+    this.fondoConexion = this.add.rectangle( //fondo oscuro para el texto de conexion
+        265, 18, 105, 28, 0x000000, 0.75
+    ).setDepth(100);
+
     //texto que muestra el estado de conexion
-    this.estadoConexion = this.add.text(235, 128, 'COMPROBANDO...', {
-        fontSize: '6px',
-        fontFamily: 'Pixel',
-        color: '#ffffff'
-    }).setOrigin(0.5).setDepth(10);
+    this.estadoConexion = this.add.text(
+        265, 12, 'DESCONECTADO', {
+            fontSize: '6px',
+            fontFamily: 'Pixel',
+            color: '#ff0000'
+        }
+    ).setOrigin(0.5).setDepth(101);
 
     //texto que muestra los usuarios conectados
-    this.usuariosTexto = this.add.text(235, 148, 'USUARIOS: 0', {
-        fontSize: '6px',
-        fontFamily: 'Pixel',
-        color: '#ffffff'
-    }).setOrigin(0.5).setDepth(10);
+    this.usuariosTexto = this.add.text(
+        265, 25, 'USUARIOS: 0', {
+            fontSize: '6px',
+            fontFamily: 'Pixel',
+            color: '#ffffff'
+        }
+    ).setOrigin(0.5).setDepth(101);
 
     //actualizamos los indicadores
     this.time.addEvent({
