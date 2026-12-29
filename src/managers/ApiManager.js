@@ -35,4 +35,17 @@ export class ApiManager {
             throw error;
         }
     }
+    static get(url) {
+        return this.request(url, 'GET'); // pide informacion al servidor
+    }
+     static post(url, data) {
+        return this.request(url, 'POST', data); // envia informacion al servidor
+    }
+    static put(url, data) {
+        return this.request(url, 'PUT', data); // actualiza informacion en el servidor
+    }
+    static delete(url) {
+        return this.request(url, 'DELETE'); // elimina informacion del servidor
+    }
+    
 }
