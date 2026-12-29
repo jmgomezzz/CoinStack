@@ -24,16 +24,17 @@ preload() {
         //avisamos cuando se pierde la conexion con el servidor
         connectionManager.onConnectionLost = () => {
 
-            //comprobamos si estamos dentro de una partida
-            if (this.scene.isActive('GameScene')) {
+        //comprobamos si estamos dentro de una partida
+        if (this.scene.isActive('GameScene')) {
 
-                //pausamos la partida
-                this.scene.pause('GameScene');
+            //pausamos la partida y el hud
+            this.scene.pause('GameScene');
+            this.scene.pause('HUDScene');
 
-                //mostramos la pantalla de desconexion
-                this.scene.launch('DisconnectionScene');
-            }
-        };
+            //mostramos la pantalla de desconexion
+            this.scene.launch('DisconnectionScene');
+        }
+    };
         //fondo del menu
         this.add.image(0, 0, 'fondo')
             .setOrigin(0, 0)
