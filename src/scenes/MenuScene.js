@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { reproducirMusica } from '../audio.js';
+import { connectionManager } from '../managers/ConnectionManager.js';
 
 export class MenuScene extends Phaser.Scene {
     constructor() {
