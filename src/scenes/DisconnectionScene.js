@@ -64,14 +64,12 @@ export class DisconnectionScene extends Phaser.Scene {
                     //esperamos un momento antes de volver al menu
                     this.time.delayedCall(1000, () => {
 
-                        //detenemos la partida que estaba pausada
-                        this.scene.stop('GameScene');
-
                         //cerramos la pantalla de desconexion
                         this.scene.stop();
 
-                        //volvemos al menu
-                        this.scene.start('MenuScene');
+                        //reanudamos la partida y el hud
+                        this.scene.resume('GameScene');
+                        this.scene.resume('HUDScene');
                     });
                 }
             }
