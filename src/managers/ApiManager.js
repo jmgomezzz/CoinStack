@@ -1,40 +1,50 @@
 export class ApiManager {
 
-    //realiza una petición al servidor
+    // realiza una petición al servidor
     static async request(url, method = 'GET', data = null) {
 
-        try {
-            const options = {
-                method: method,
-                headers: {
-                    'Content-Type': 'application/json'
-                }
-            };
+    const controller = new AbortController();
 
-            // Si enviamos información, la convertimos a JSON
-            if (data !== null) {
-                options.body = JSON.stringify(data);
-            }
+    // establecemos un tiempo máximo de espera de 5 segundos
+    const timeout = setTimeout(() => controller.abort(), 5000);
 
-            const response = await fetch(url, options);
+    try {
+        const options = {
+            method: method,
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            signal: controller.signal
+        };
 
-            //comprobamos si la petición ha fallado
-            if (!response.ok) {
-                throw new Error('Error del servidor: ' + response.status);
-            }
-
-            //si el servidor no devuelve contenido
-            if (response.status === 204) {
-                return null;
-            }
-
-            return await response.json();
-
-        } catch (error) {
-            console.error('Error de comunicación:', error);
-            throw error;
+        // si enviamos información, la convertimos a JSON
+        if (data !== null) {
+            options.body = JSON.stringify(data);
         }
+
+        const response = await fetch(url, options);
+
+        // comprobamos si la petición ha fallado
+        if (!response.ok) {
+            throw new Error('Error del servidor: ' + response.status);
+        }
+
+        // si el servidor no devuelve contenido
+        if (response.status === 204) {
+            return null;
+        }
+
+        return await response.json();
+
+    } catch (error) {
+        console.error('Error de comunicación:', error);
+        throw error;
+
+    } finally {
+        // eliminamos el temporizador
+        clearTimeout(timeout);
     }
+}
     static get(url) {
         return this.request(url, 'GET'); // pide informacion al servidor
     }
@@ -47,5 +57,5 @@ export class ApiManager {
     static delete(url) {
         return this.request(url, 'DELETE'); // elimina informacion del servidor
     }
-    
+
 }
