@@ -60,8 +60,33 @@ preload() {
         imagenJugar
         .on('pointerover', () => localBtn.setStyle({ color: '#ffffff' }))
         .on('pointerout', () => localBtn.setStyle({ color: '#ffdb35' }))
-        .on('pointerdown', () => this.scene.start('GameScene'));
-        
+        .on('pointerdown', () => {
+
+        //comprobamos si hay conexion con el servidor
+        if (connectionManager.live) {
+
+            //si hay conexion, iniciamos la partida
+            this.scene.start('GameScene');
+
+        } else {
+
+            //si no hay conexion, mostramos un aviso
+            const aviso = this.add.text(
+                160, 170,
+                'NO HAY CONEXIÓN',
+                {
+                    fontSize: '8px',
+                    fontFamily: 'Pixel',
+                    color: '#ff3333'
+                }
+            ).setOrigin(0.5);
+
+            //eliminamos aviso despues de un momento
+            this.time.delayedCall(1500, () => {
+                aviso.destroy();
+            });
+        }
+    });
         // Boton AYUDA
     const imagenAyuda = this.add.image(81, 90, 'boton')
         .setDisplaySize(140, 28)
