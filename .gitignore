@@ -12,3 +12,10 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Archivos internos de Visual Studio
+.vs/
+
+# Archivos temporales
+bin/
+obj/
