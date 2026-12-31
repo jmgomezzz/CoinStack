@@ -22,6 +22,11 @@ export function setupGame(app){
     const connectionController = createConnectionController(connectionService);
     const connectionRouter = createConnectionRouter(connectionController);
 
+    // Comprobar cada 3 segundos si hay clientes inactivos
+    setInterval(() => {
+        connectionService.removeInactiveUsers();
+    }, 3000);
+
     app.use('/api/games', gameRouter);
     app.use('/api/ranking', rankingRouter);
     app.use('/api/connected', connectionRouter);
