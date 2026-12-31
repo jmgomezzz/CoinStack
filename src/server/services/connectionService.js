@@ -6,7 +6,14 @@ export function createConnectionService() {
 
     //registra o actualiza la actividad de un cliente
     function updateConnection(sessionId) {
+
+        //si es una sesion nueva-> mostramos el mensaje de conexion
+        if (!connectedUsers.has(sessionId)) {
+            console.log(`Cliente conectado: ${sessionId}`);
+        }
+
         connectedUsers.set(sessionId, Date.now());
+
         return connectedUsers.size;
     }
 
