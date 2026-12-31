@@ -32,8 +32,17 @@ module.exports = {
     },
     compress: true,
     port: 3000,
-    open: true, // Opens the browser automatically
-    hot: true
+    open: true,
+    hot: true,
+
+    // Enviar las peticiones de la API al servidor CoinStack
+    proxy: [
+      {
+        context: ['/api'],
+        target: 'http://localhost:8000',
+        changeOrigin: true
+      }
+    ]
   },
 
   // Use polling to detect changes (virtualized environments don't emit file events)
