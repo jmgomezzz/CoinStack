@@ -1,6 +1,8 @@
 export function createUserController(userService) {
 
     async function registerUser(req, res) {
+        console.log('Se ha recibido una petición de registro');
+        
         try {
             const result = await userService.registerUser(req.body);
 

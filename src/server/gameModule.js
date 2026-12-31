@@ -37,4 +37,5 @@ export function setupGame(app){
     app.use('/api/ranking', rankingRouter);
     app.use('/api/connected', connectionRouter);
     app.use('/api/users', userRouter);
+    console.log('Rutas de usuarios registradas correctamente');
 }
