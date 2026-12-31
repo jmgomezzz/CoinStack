@@ -4,6 +4,10 @@ import { createGameRouter } from './routes/games.js';
 import { createGameController } from './controllers/gameController.js';
 import { createGameService } from './services/gameService.js';
 import { createRankingService } from './services/rankingService.js';
+import { createConnectionRouter } from './routes/connections.js';
+import { createConnectionController } from './controllers/connectionController.js';
+import { createConnectionService } from './services/connectionService.js';
+
 
 export function setupGame(app){
     const rankingService = createRankingService();
@@ -14,6 +18,11 @@ export function setupGame(app){
     const gameController = createGameController(gameService);
     const gameRouter = createGameRouter(gameController);
 
+    const connectionService = createConnectionService();
+    const connectionController = createConnectionController(connectionService);
+    const connectionRouter = createConnectionRouter(connectionController);
+
     app.use('/api/games', gameRouter);
     app.use('/api/ranking', rankingRouter);
+    app.use('/api/connected', connectionRouter);
 }
