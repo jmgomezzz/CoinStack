@@ -27,6 +27,9 @@ export function setupGame(app){
     const userService = createUserService();
     const userController = createUserController(userService);
     const userRouter = createUserRouter(userController);
+    console.log('Rutas internas de usuarios:',
+        userRouter.stack.map(r => r.route?.path)
+    );
 
     // Comprobar cada 3 segundos si hay clientes inactivos
     setInterval(() => {

@@ -14,7 +14,13 @@ const rootDir = path.resolve(__dirname, '../../');
 // Permitir recibir datos JSON en las peticiones
 app.use(express.json());
 
-//configurar rutas del juego y ranking
+// Comprobar todas las peticiones que llegan al servidor
+app.use((req, res, next) => {
+    console.log('PETICIÓN GLOBAL:', req.method, req.url);
+    next();
+});
+
+// Configurar rutas del juego
 setupGame(app);
 
 //servir los archivos del juego Phaser

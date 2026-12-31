@@ -3,6 +3,11 @@ import express from 'express';
 export function createUserRouter(userController) {
     const router = express.Router();
 
+    router.use((req, res, next) => {
+        console.log('PETICIÓN RECIBIDA EN USERS:', req.method, req.url);
+        next();
+    });
+
     //registrar un usuario
     router.post('/register', userController.registerUser);
 
