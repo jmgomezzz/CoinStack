@@ -7,7 +7,9 @@ import { createRankingService } from './services/rankingService.js';
 import { createConnectionRouter } from './routes/connections.js';
 import { createConnectionController } from './controllers/connectionController.js';
 import { createConnectionService } from './services/connectionService.js';
-
+import { createUserRouter } from './routes/users.js';
+import { createUserController } from './controllers/userController.js';
+import { createUserService } from './services/userService.js';
 
 export function setupGame(app){
     const rankingService = createRankingService();
@@ -22,6 +24,10 @@ export function setupGame(app){
     const connectionController = createConnectionController(connectionService);
     const connectionRouter = createConnectionRouter(connectionController);
 
+    const userService = createUserService();
+    const userController = createUserController(userService);
+    const userRouter = createUserRouter(userController);
+
     // Comprobar cada 3 segundos si hay clientes inactivos
     setInterval(() => {
         connectionService.removeInactiveUsers();
@@ -30,4 +36,5 @@ export function setupGame(app){
     app.use('/api/games', gameRouter);
     app.use('/api/ranking', rankingRouter);
     app.use('/api/connected', connectionRouter);
+    app.use('/api/users', userRouter);
 }
